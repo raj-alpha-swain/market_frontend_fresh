@@ -1,10 +1,11 @@
 import { Platform } from 'react-native';
 
 // API Configuration
-// Android emulators can't access localhost, they need to use 10.0.2.2
-export const API_BASE_URL = Platform.OS === 'android'
-    ? 'http://10.0.2.2:8080/api'  // Android emulator
-    : 'http://localhost:8080/api';  // Web and iOS
+// For Expo Go on a physical device, use your machine's WiFi IP address.
+// Run: Get-NetIPAddress -AddressFamily IPv4 (Windows) to find your IP.
+// Android emulator uses 10.0.2.2, but real devices need the actual WiFi IP.
+const MACHINE_IP = '192.168.1.11'; // <-- Update this if your IP changes
+export const API_BASE_URL = `http://${MACHINE_IP}:8080/api`;
 
 // Amazon-inspired Color Palette
 export const COLORS = {

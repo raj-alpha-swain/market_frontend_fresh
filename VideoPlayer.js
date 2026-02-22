@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform, ActivityIndicator } from 'react-native';
-import { Video } from 'expo-av';
+import { Video, ResizeMode } from 'expo-av';
 import { COLORS, SPACING, RADIUS, FONT_SIZES } from './constants';
 
 export default function VideoPlayer({ videoUrl, style }) {
@@ -43,8 +43,8 @@ export default function VideoPlayer({ videoUrl, style }) {
                 ref={videoRef}
                 source={{ uri: videoUrl }}
                 style={styles.video}
-                useNativeControls={Platform.OS !== 'web'} // Use native controls on mobile
-                resizeMode="contain"
+                useNativeControls={Platform.OS !== 'web'}
+                resizeMode={ResizeMode.CONTAIN}
                 onLoad={() => setIsLoading(false)}
                 onError={(error) => {
                     console.error('Video load error:', error);
